@@ -17,14 +17,9 @@ builds:
       - CGO_ENABLED=0
     goos:
       - linux
-      - windows
-      - darwin
     goarch:
       - amd64
       - arm64
-    ignore:
-      - goos: windows
-        goarch: arm64
     ldflags:
       - -s -w
       - -X main.Commit={{.Commit}}
@@ -36,9 +31,6 @@ archives:
     format: tar.gz
     name_template: >-
       {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
-    format_overrides:
-      - goos: windows
-        format: zip
     files:
       - LICENSE*
       - README.md
@@ -184,7 +176,7 @@ release:
     ## 安装包
 
     按系统和处理器选择下方的 `nailong-api` 压缩包，使用 `checksums.txt` 校验 SHA-256。
-    解压后保留 `resources` 目录，准备好 PostgreSQL 和 Redis，在解压目录运行 `./sub2api`（Windows 运行 `sub2api.exe`）。
+    解压后保留 `resources` 目录，准备好 PostgreSQL 和 Redis，在解压目录运行 `./sub2api`。
     首次安装请在受信任网络中完成配置，再对外开放服务。
   footer: |
     ## Docker 镜像

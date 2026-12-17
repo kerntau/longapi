@@ -80,7 +80,7 @@ CGO_ENABLED=0 go build -mod=readonly -tags embed -ldflags="-s -w" -o bin/nailong
 
 ## 维护与资料
 
-- 完整发布后，可从 [GitHub Releases](https://github.com/kerntau/longapi/releases) 下载 Linux 和 macOS 的 amd64、arm64 包以及 Windows 的 amd64 包。使用 `checksums.txt` 校验后解压，保留 `resources` 目录，运行 `./sub2api` 或 `sub2api.exe`。首次配置前请限制外部访问。
+- 完整发布后，可从 [GitHub Releases](https://github.com/kerntau/longapi/releases) 下载 Linux 安装包。`uname -m` 输出 `x86_64` 时选 `amd64`，输出 `aarch64` 时选 `arm64`。使用 `checksums.txt` 校验后解压，保留 `resources` 目录，运行 `./sub2api`。首次配置前请限制外部访问。
 - 维护者将 `backend/cmd/server/VERSION` 更新为新版本号并提交后，推送指向该提交的同版本 `v` 标签即可触发 [Release](https://github.com/kerntau/longapi/actions/workflows/release.yml)。完整发布同时生成 `ghcr.io/kerntau/longapi` 的 Linux amd64 和 arm64 镜像。手动运行默认仅试构建，填写 `main` 即可验证当前分支。请勿推送指向原版 Sub2API 源码的上游标签。
 - 在 `deploy` 目录运行 `docker compose -f docker-compose.dev.yml stop` 停止服务，用 `start` 恢复。更新源码后执行 `up -d --build` 重新构建。
 - 迁移前备份 PostgreSQL、Redis、`deploy/data` 及 `deploy/.env`。请勿将真实配置、数据库或密钥提交到仓库。
