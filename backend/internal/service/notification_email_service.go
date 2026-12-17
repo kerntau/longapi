@@ -1727,7 +1727,7 @@ func buildNotificationEmailKVTable(rows []notificationEmailKVRow, fixedLayout bo
 	if fixedLayout {
 		tableStyle = "border-collapse:collapse;table-layout:fixed;"
 	}
-	b.WriteString(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="` + tableStyle + `">`)
+	_, _ = b.WriteString(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="` + tableStyle + `">`)
 	for i, r := range rows {
 		top := ""
 		if i == 0 {
@@ -1754,12 +1754,12 @@ func buildNotificationEmailKVTable(rows []notificationEmailKVRow, fixedLayout bo
 		if r.Mono {
 			monoStyle = "font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;"
 		}
-		b.WriteString(fmt.Sprintf(
+		_, _ = b.WriteString(fmt.Sprintf(
 			`<tr><td align="left" style="padding:8.5px 0;%s%stext-align:left;color:#71717A;font-size:12.5px;font-weight:400;vertical-align:top;width:124px;white-space:nowrap;">%s</td><td align="right" style="padding:8.5px 0 8.5px 12px;%s%stext-align:right;color:%s;%svertical-align:top;%soverflow-wrap:anywhere;word-break:break-word;">%s</td></tr>`,
 			top, bot, r.Label, top, bot, fg, sizeStyle, monoStyle, r.Value,
 		))
 	}
-	b.WriteString(`</table>`)
+	_, _ = b.WriteString(`</table>`)
 	return b.String()
 }
 

@@ -52,16 +52,16 @@ func buildContentModerationAccountDisabledEmailBody(siteName string, log *Conten
 	if threshold <= 0 {
 		threshold = defaultContentModerationBanThreshold
 	}
-	body := notificationEmailSlimAlert("当前账户处于禁用状态，所有 API 请求将被拒绝。") +
+	body := notificationEmailSlimAlert("账户当前处于封禁状态，所有 API 请求将被拒绝。") +
 		notificationEmailKVTable([]notificationEmailKVRow{
 			{Label: "禁用时间", Value: html.EscapeString(time.Now().Format("2006-01-02 15:04:05")), Mono: true},
 			{Label: "所属分组", Value: html.EscapeString(defaultContentModerationString(log.GroupName, "-"))},
 			{Label: "类别 / 分数", Value: fmt.Sprintf("%s / %.3f", html.EscapeString(defaultContentModerationString(log.HighestCategory, "-")), log.HighestScore), Mono: true},
-			{Label: "累计触发", Value: fmt.Sprintf("%d / %d 次", log.ViolationCount, threshold), Mono: true, Tone: "danger"},
+			{Label: "累计触发", Value: fmt.Sprintf("%d 次（阈值 %d）", log.ViolationCount, threshold), Mono: true, Tone: "danger"},
 		})
 	return strings.ReplaceAll(notificationEmailShell(notificationEmailShellOpts{
 		Locale:     notificationEmailLocaleChinese,
-		Tag:        "已禁用",
+		Tag:        "封禁详情",
 		TagTone:    "danger",
 		Title:      "账户已被自动禁用",
 		Lead:       fmt.Sprintf("%s，您的账户因多次触发风控规则已被自动暂停。", html.EscapeString(userName)),
