@@ -12,9 +12,8 @@ FROM ${POSTGRES_IMAGE} AS pg-client
 
 FROM ${ALPINE_IMAGE}
 
-LABEL maintainer="Wei-Shaw <github.com/Wei-Shaw>"
-LABEL description="Sub2API - AI API Gateway Platform"
-LABEL org.opencontainers.image.source="https://github.com/Wei-Shaw/sub2api"
+LABEL description="NaiLong API - AI API 网关"
+LABEL org.opencontainers.image.source="https://github.com/kerntau/longapi"
 
 # Install runtime dependencies
 RUN apk add --no-cache \
