@@ -56,7 +56,9 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores'
+import { resolveSiteSubtitle } from '@/utils/branding'
 import { sanitizeUrl } from '@/utils/url'
 import BrandMascot from './BrandMascot.vue'
 import BrandSlogan from './BrandSlogan.vue'
@@ -65,10 +67,11 @@ import PublicLayout from './PublicLayout.vue'
 defineProps<{ branded?: boolean }>()
 
 const appStore = useAppStore()
+const { t } = useI18n()
 
 const siteName = computed(() => appStore.siteName || 'Sub2API')
 const siteLogo = computed(() => sanitizeUrl(appStore.siteLogo || '', { allowRelative: true, allowDataUrl: true }))
-const siteSubtitle = computed(() => appStore.cachedPublicSettings?.site_subtitle || 'Subscription to API Conversion Platform')
+const siteSubtitle = computed(() => resolveSiteSubtitle(appStore.cachedPublicSettings?.site_subtitle, t('home.heroSubtitle')))
 const settingsLoaded = computed(() => appStore.publicSettingsLoaded)
 
 const currentYear = computed(() => new Date().getFullYear())

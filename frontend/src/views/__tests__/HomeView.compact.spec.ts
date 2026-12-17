@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount, RouterLinkStub } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import { createI18n } from 'vue-i18n'
+import en from '@/i18n/locales/en/landing'
+import zh from '@/i18n/locales/zh/landing'
 
 import HomeView from '../HomeView.vue'
 
@@ -29,13 +33,7 @@ vi.mock('@/stores/app', () => ({
   useAppStore: () => appStore,
 }))
 
-vi.mock('vue-i18n', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('vue-i18n')>()
-  return {
-    ...actual,
-    useI18n: () => ({ t: (key: string) => key }),
-  }
-})
+const i18n = createI18n({ legacy: false, locale: 'zh', messages: { zh, en }, missingWarn: false })
 
 function mountHome(settings: Record<string, unknown> = {}) {
   appStore.cachedPublicSettings = {
@@ -46,6 +44,7 @@ function mountHome(settings: Record<string, unknown> = {}) {
 
   return mount(HomeView, {
     global: {
+      plugins: [i18n],
       stubs: {
         RouterLink: RouterLinkStub,
         LocaleSwitcher: { template: '<div data-testid="locale-switcher" />' },
@@ -68,6 +67,7 @@ function modelPlazaDestination(wrapper: ReturnType<typeof mountHome>) {
 
 describe('HomeView compact mode', () => {
   beforeEach(() => {
+    i18n.global.locale.value = 'zh'
     authStore.isAuthenticated = false
     authStore.isAdmin = false
     authStore.user = null
@@ -112,9 +112,19 @@ describe('HomeView compact mode', () => {
     expect(wrapper.get('main').getComponent(RouterLinkStub).props('to')).toBe('/login')
   })
 
+  it('切换语言时翻译后端默认副标题，保留站点自定义文案', async () => {
+    const subtitle = '一个接口，连接多种 AI 模型。'
+    const home = mountHome({ site_subtitle: subtitle })
+    expect(home.get('main p').text()).toBe(subtitle)
+    i18n.global.locale.value = 'en'
+    await nextTick()
+    expect(home.get('main p').text()).toBe('One API, multiple AI models.')
+    expect(mountHome({ site_subtitle: '自定义说明' }).get('main p').text()).toBe('自定义说明')
+  })
+
   it('点击奶龙后显示爱心，弹跳结束后可以再次触发', async () => {
     const wrapper = mountHome()
-    const mascot = wrapper.get('button[aria-label="home.playMascot"]')
+    const mascot = wrapper.get(`button[aria-label="${zh.home.playMascot}"]`)
     await mascot.trigger('click')
     expect(mascot.text()).toContain('♥')
     await mascot.trigger('animationend')

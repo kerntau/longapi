@@ -18,7 +18,7 @@ export default {
     heroFocus: 'Full power.',
     playMascot: 'Make NaiLong jump',
     // User-focused value proposition
-    heroSubtitle: 'One Key, All AI Models',
+    heroSubtitle: 'One API, multiple AI models.',
     heroDescription: 'No need to manage multiple subscriptions. Access Claude, GPT, Gemini and more with a single API key',
     tags: {
       subscriptionToApi: 'Subscription to API',
