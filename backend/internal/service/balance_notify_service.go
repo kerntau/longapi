@@ -483,84 +483,126 @@ func sanitizeEmailHeader(s string) string {
 	return strings.NewReplacer("\r", "", "\n", "").Replace(s)
 }
 
-// balanceLowEmailTemplate is the HTML template for balance low notifications.
-// Format args: siteName, userName, userName, balance, threshold, threshold.
-// The recharge button is appended dynamically when rechargeURL is set.
+// balanceLowEmailTemplate is the HTML fallback template for balance low notifications.
+// Format args: siteName, userName, userName, balance, threshold, threshold, rechargeBlock, siteName.
 const balanceLowEmailTemplate = `<!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .header { background: linear-gradient(135deg, #f59e0b 0%%, #d97706 100%%); color: white; padding: 30px; text-align: center; }
-        .header h1 { margin: 0; font-size: 24px; }
-        .content { padding: 40px 30px; text-align: center; }
-        .balance { font-size: 36px; font-weight: bold; color: #dc2626; margin: 20px 0; }
-        .info { color: #666; font-size: 14px; line-height: 1.6; margin-top: 20px; }
-        .recharge-btn { display: inline-block; margin-top: 24px; padding: 12px 32px; background: linear-gradient(135deg, #f59e0b 0%%, #d97706 100%%); color: #fff; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold; }
-        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; color: #999; font-size: 12px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
-    <div class="container">
-        <div class="header"><h1>%s</h1></div>
-        <div class="content">
-            <p style="font-size: 18px; color: #333;">%s，您的余额不足</p>
-            <p style="color: #666;">Dear %s, your balance is running low</p>
-            <div class="balance">$%.2f</div>
-            <div class="info">
-                <p>您的账户余额已低于提醒阈值 <strong>$%.2f</strong>。</p>
-                <p>Your account balance has fallen below the alert threshold of <strong>$%.2f</strong>.</p>
-                <p>请及时充值以免服务中断。</p>
-                <p>Please top up to avoid service interruption.</p>
-            </div>
-            %s
-        </div>
-        <div class="footer"><p>此邮件由系统自动发送，请勿回复。</p></div>
-    </div>
+<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+          <tr>
+            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+              <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">%s</td>
+                  <td align="right" style="font-size:11.5px;font-weight:600;color:#B45309;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:#F59E0B;vertical-align:middle;margin-right:5px;"></span>余额提醒</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="left" style="padding:22px 24px 24px;text-align:left;font-size:13.5px;line-height:1.65;color:#3F3F46;">
+              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">账户余额偏低</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">%s，您的可用余额已低于预警阈值，请及时充值以免服务中断。 / Dear %s, your balance is running low.</p>
+              <div style="margin-top:18px;">
+                <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">当前余额 / Balance</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#DC2626;font-size:14.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #E4E4E7;color:#71717A;font-size:12.5px;white-space:nowrap;">预警阈值 / Threshold</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #E4E4E7;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f ($%.2f)</td>
+                  </tr>
+                </table>
+                %s
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 %s 自动发送，请勿回复</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`
 
-// quotaAlertEmailTemplate is the HTML template for account quota alert notifications.
-// Format args: siteName, accountID, accountName, platform, dimLabel, used, limitStr, remaining, thresholdDisplay.
+// quotaAlertEmailTemplate is the HTML fallback template for account quota alert notifications.
+// Format args: siteName, accountID, accountName, platform, dimLabel, used, limitStr, remaining, thresholdDisplay, siteName.
 const quotaAlertEmailTemplate = `<!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .header { background: linear-gradient(135deg, #ef4444 0%%, #dc2626 100%%); color: white; padding: 30px; text-align: center; }
-        .header h1 { margin: 0; font-size: 24px; }
-        .content { padding: 40px 30px; }
-        .metric { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
-        .metric-label { color: #666; }
-        .metric-value { font-weight: bold; color: #333; }
-        .info { color: #666; font-size: 14px; line-height: 1.6; margin-top: 20px; text-align: center; }
-        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; color: #999; font-size: 12px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
-    <div class="container">
-        <div class="header"><h1>%s</h1></div>
-        <div class="content">
-            <p style="font-size: 18px; color: #333; text-align: center;">账号限额告警 / Account Quota Alert</p>
-            <div class="metric"><span class="metric-label">账号 ID / Account ID</span><span class="metric-value">#%d</span></div>
-            <div class="metric"><span class="metric-label">账号 / Account</span><span class="metric-value">%s</span></div>
-            <div class="metric"><span class="metric-label">平台 / Platform</span><span class="metric-value">%s</span></div>
-            <div class="metric"><span class="metric-label">维度 / Dimension</span><span class="metric-value">%s</span></div>
-            <div class="metric"><span class="metric-label">已使用 / Used</span><span class="metric-value">$%.2f</span></div>
-            <div class="metric"><span class="metric-label">限额 / Limit</span><span class="metric-value">%s</span></div>
-            <div class="metric"><span class="metric-label">剩余额度 / Remaining</span><span class="metric-value">$%.2f</span></div>
-            <div class="metric"><span class="metric-label">提醒阈值 / Alert Threshold</span><span class="metric-value">%s</span></div>
-            <div class="info">
-                <p>账号剩余额度已低于提醒阈值，请及时关注。</p>
-                <p>Account remaining quota has fallen below the alert threshold.</p>
-            </div>
-        </div>
-        <div class="footer"><p>此邮件由系统自动发送，请勿回复。</p></div>
-    </div>
+<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+          <tr>
+            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+              <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">%s</td>
+                  <td align="right" style="font-size:11.5px;font-weight:600;color:#DC2626;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:#EF4444;vertical-align:middle;margin-right:5px;"></span>配额告警</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="left" style="padding:22px 24px 24px;text-align:left;font-size:13.5px;line-height:1.65;color:#3F3F46;">
+              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">上游账号触发额度阈值</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">账号剩余额度已低于预警阈值，请及时关注。 / Account quota alert.</p>
+              <div style="margin-top:18px;">
+                <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">账号 ID / ID</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">#%d</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">账号 / Account</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">%s</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">平台 / Platform</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;">%s</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">维度 / Dimension</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;">%s</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">已用 / 限额</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f / %s</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">剩余额度 / Remaining</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#DC2626;font-size:14.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #E4E4E7;color:#71717A;font-size:12.5px;white-space:nowrap;">告警阈值 / Threshold</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #E4E4E7;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">%s</td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 %s 自动发送，请勿回复</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`
 
@@ -568,9 +610,9 @@ const quotaAlertEmailTemplate = `<!DOCTYPE html>
 func (s *BalanceNotifyService) buildBalanceLowEmailBody(userName string, balance, threshold float64, siteName, rechargeURL string) string {
 	rechargeBlock := ""
 	if rechargeURL != "" {
-		rechargeBlock = fmt.Sprintf(`<a href="%s" class="recharge-btn">立即充值 / Top Up Now</a>`, html.EscapeString(rechargeURL))
+		rechargeBlock = notificationEmailButton("立即充值 / Top Up Now", html.EscapeString(rechargeURL), 18)
 	}
-	return fmt.Sprintf(balanceLowEmailTemplate, siteName, userName, userName, balance, threshold, threshold, rechargeBlock)
+	return fmt.Sprintf(balanceLowEmailTemplate, siteName, userName, userName, balance, threshold, threshold, rechargeBlock, siteName)
 }
 
 // buildQuotaAlertEmailBody builds HTML email for account quota alert.
@@ -579,5 +621,5 @@ func (s *BalanceNotifyService) buildQuotaAlertEmailBody(accountID int64, account
 	if limit <= 0 {
 		limitStr = "无限制 / Unlimited"
 	}
-	return fmt.Sprintf(quotaAlertEmailTemplate, siteName, accountID, accountName, platform, dimLabel, used, limitStr, remaining, thresholdDisplay)
+	return fmt.Sprintf(quotaAlertEmailTemplate, siteName, accountID, accountName, platform, dimLabel, used, limitStr, remaining, thresholdDisplay, siteName)
 }

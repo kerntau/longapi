@@ -3,6 +3,7 @@ package admin
 import (
 	"html"
 	"strings"
+	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/handler/dto"
 	"github.com/Wei-Shaw/sub2api/internal/pkg/response"
@@ -153,38 +154,62 @@ func (h *SettingHandler) SendTestEmail(c *gin.Context) {
 	}
 
 	siteName := h.settingService.GetSiteName(c.Request.Context())
+	escapedSite := html.EscapeString(siteName)
+	sentAt := html.EscapeString(time.Now().Format("2006-01-02 15:04:05"))
 	subject := "[" + siteName + "] Test Email"
-	body := `
-<!DOCTYPE html>
-<html>
+	body := `<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; }
-        .content { padding: 40px 30px; text-align: center; }
-        .success { color: #10b981; font-size: 48px; margin-bottom: 20px; }
-        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; color: #999; font-size: 12px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>` + html.EscapeString(siteName) + `</h1>
-        </div>
-        <div class="content">
-            <div class="success">✓</div>
-            <h2>Email Configuration Successful!</h2>
-            <p>This is a test email to verify your SMTP settings are working correctly.</p>
-        </div>
-        <div class="footer">
-            <p>This is an automated test message.</p>
-        </div>
-    </div>
+<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+          <tr>
+            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">` + escapedSite + `</td>
+                  <td align="right" style="font-size:11.5px;font-weight:600;color:#059669;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background-color:#10B981;vertical-align:middle;margin-right:5px;"></span>测试通过</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:28px 28px 26px;text-align:center;font-size:13.5px;line-height:1.65;color:#3F3F46;">
+              <div style="margin:0 auto 12px;width:32px;height:32px;line-height:32px;border-radius:50%;background-color:#ECFDF5;color:#059669;font-size:16px;font-weight:700;text-align:center;">&#10003;</div>
+              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">SMTP 配置测试成功</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">您已成功收到这封测试邮件，当前 SMTP 发信通道工作正常</p>
+              <div style="margin-top:18px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;text-align:left;color:#71717A;font-size:12.5px;white-space:nowrap;">发信站点</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;text-align:right;color:#09090B;font-size:13px;font-weight:600;">` + escapedSite + `</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;text-align:left;color:#71717A;font-size:12.5px;white-space:nowrap;">通道状态</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;text-align:right;color:#059669;font-size:13px;font-weight:600;">正常</td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #E4E4E7;text-align:left;color:#71717A;font-size:12.5px;white-space:nowrap;">发送时间</td>
+                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #E4E4E7;text-align:right;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">` + sentAt + `</td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 ` + escapedSite + ` 自动发送，请勿回复</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
-</html>
-`
+</html>`
 
 	if err := h.emailService.SendEmailWithConfig(config, req.Email, subject, body); err != nil {
 		response.BadRequest(c, "Failed to send test email: "+err.Error())

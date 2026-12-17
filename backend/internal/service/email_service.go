@@ -432,44 +432,60 @@ func verifyCodeWithAttempts(
 	return nil
 }
 
-// buildVerifyCodeEmailBody 构建验证码邮件HTML内容
+// buildVerifyCodeEmailBody 构建验证码邮件HTML内容（兜底模板）
 func (s *EmailService) buildVerifyCodeEmailBody(code, siteName string) string {
-	return fmt.Sprintf(`
-<!DOCTYPE html>
+	escapedSite := html.EscapeString(siteName)
+	return fmt.Sprintf(`<!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .header { background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); color: white; padding: 30px; text-align: center; }
-        .header h1 { margin: 0; font-size: 24px; }
-        .content { padding: 40px 30px; text-align: center; }
-        .code { font-size: 36px; font-weight: bold; letter-spacing: 8px; color: #333; background-color: #f8f9fa; padding: 20px 30px; border-radius: 8px; display: inline-block; margin: 20px 0; font-family: monospace; }
-        .info { color: #666; font-size: 14px; line-height: 1.6; margin-top: 20px; }
-        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; color: #999; font-size: 12px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin: 0; padding: 0; background-color: #FAFAFA; color: #18181B; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .brand h1 { margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: -0.015em; color: #09090B; line-height: 1.4; }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>%s</h1>
-        </div>
-        <div class="content">
-            <p style="font-size: 18px; color: #333;">Your verification code is:</p>
-            <div class="code">%s</div>
-            <div class="info">
-                <p>This code will expire in <strong>15 minutes</strong>.</p>
-                <p>If you did not request this code, please ignore this email.</p>
-            </div>
-        </div>
-        <div class="footer">
-            <p>This is an automated message, please do not reply.</p>
-        </div>
-    </div>
+<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+          <tr>
+            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+              <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="brand" align="left" style="vertical-align:middle;"><h1>%s</h1></td>
+                  <td align="right" style="vertical-align:middle;font-size:11.5px;font-weight:600;color:#71717A;">SECURITY</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:28px 28px 26px;text-align:center;font-size:13.5px;line-height:1.65;color:#3F3F46;">
+              <h2 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">Verification code</h2>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">Enter the code below to continue</p>
+              <div style="margin-top:18px;">
+                <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:6px;">
+                  <tr>
+                    <td align="center" style="padding:20px 16px 18px;text-align:center;">
+                      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:700;letter-spacing:0.26em;padding-left:0.26em;color:#09090B;line-height:1.2;">%s</div>
+                      <div style="margin-top:8px;font-size:12px;color:#71717A;line-height:1.4;">Expires in 15 minutes · Single use only</div>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              <p style="margin:16px 0 0;font-size:12px;line-height:1.58;color:#71717A;">If you did not request this code, you can safely ignore this email.</p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">Sent automatically by %s · Do not reply</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
-</html>
-`, html.EscapeString(siteName), code)
+</html>`, escapedSite, html.EscapeString(code), escapedSite)
 }
 
 // TestSMTPConnectionWithConfig 使用指定配置测试SMTP连接。
@@ -612,50 +628,62 @@ func (s *EmailService) ConsumePasswordResetToken(ctx context.Context, email, tok
 	return nil
 }
 
-// buildPasswordResetEmailBody builds the HTML content for password reset email
+// buildPasswordResetEmailBody builds the HTML content for password reset email (fallback)
 func (s *EmailService) buildPasswordResetEmailBody(resetURL, siteName string) string {
-	return fmt.Sprintf(`
-<!DOCTYPE html>
-<html>
+	escapedSite := html.EscapeString(siteName)
+	escapedURL := html.EscapeString(resetURL)
+	return fmt.Sprintf(`<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background-color: #f5f5f5; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .header { background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); color: white; padding: 30px; text-align: center; }
-        .header h1 { margin: 0; font-size: 24px; }
-        .content { padding: 40px 30px; text-align: center; }
-        .button { display: inline-block; background: linear-gradient(135deg, #667eea 0%%, #764ba2 100%%); color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: 600; margin: 20px 0; }
-        .button:hover { opacity: 0.9; }
-        .info { color: #666; font-size: 14px; line-height: 1.6; margin-top: 20px; }
-        .link-fallback { color: #666; font-size: 12px; word-break: break-all; margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 4px; }
-        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; color: #999; font-size: 12px; }
-        .warning { color: #e74c3c; font-weight: 500; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin: 0; padding: 0; background-color: #FAFAFA; color: #18181B; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .brand h1 { margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: -0.015em; color: #09090B; line-height: 1.4; }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h1>%s</h1>
-        </div>
-        <div class="content">
-            <p style="font-size: 18px; color: #333;">密码重置请求</p>
-            <p style="color: #666;">您已请求重置密码。请点击下方按钮设置新密码：</p>
-            <a href="%s" class="button">重置密码</a>
-            <div class="info">
-                <p>此链接将在 <strong>30 分钟</strong>后失效。</p>
-                <p class="warning">如果您没有请求重置密码，请忽略此邮件。您的密码将保持不变。</p>
-            </div>
-            <div class="link-fallback">
-                <p>如果按钮无法点击，请复制以下链接到浏览器中打开：</p>
-                <p>%s</p>
-            </div>
-        </div>
-        <div class="footer">
-            <p>这是一封自动发送的邮件，请勿回复。</p>
-        </div>
-    </div>
+<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+          <tr>
+            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+              <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="brand" align="left" style="vertical-align:middle;"><h1>%s</h1></td>
+                  <td align="right" style="vertical-align:middle;font-size:11.5px;font-weight:600;color:#71717A;">账号安全</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:28px 28px 26px;text-align:center;font-size:13.5px;line-height:1.65;color:#3F3F46;">
+              <h2 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">重置登录密码</h2>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">请点击下方按钮设置新密码，链接 30 分钟内有效</p>
+              <div style="margin-top:18px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:4px auto 0;">
+                  <tr>
+                    <td align="center" style="background-color:#09090B;border-radius:5px;">
+                      <a href="%s" target="_blank" style="display:inline-block;padding:10px 24px;font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;">重置密码</a>
+                    </td>
+                  </tr>
+                </table>
+                <div style="margin-top:16px;padding:10px 12px;background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:5px;text-align:center;">
+                  <div style="font-size:11px;color:#A1A1AA;margin-bottom:4px;">如按钮无法点击，请复制以下链接至浏览器打开</div>
+                  <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#52525B;line-height:1.55;word-break:break-all;">%s</div>
+                </div>
+              </div>
+              <p style="margin:16px 0 0;font-size:12px;line-height:1.58;color:#71717A;">如非本人发起，请忽略此邮件，您的密码不会变更。</p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 %s 自动发送，请勿回复</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
-</html>
-`, html.EscapeString(siteName), html.EscapeString(resetURL), html.EscapeString(resetURL))
+</html>`, escapedSite, escapedURL, escapedURL, escapedSite)
 }
