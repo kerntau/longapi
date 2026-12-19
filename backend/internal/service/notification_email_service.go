@@ -1754,10 +1754,10 @@ func buildNotificationEmailKVTable(rows []notificationEmailKVRow, fixedLayout bo
 		if r.Mono {
 			monoStyle = "font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;"
 		}
-		_, _ = b.WriteString(fmt.Sprintf(
+		_, _ = fmt.Fprintf(&b,
 			`<tr><td align="left" style="padding:8.5px 0;%s%stext-align:left;color:#71717A;font-size:12.5px;font-weight:400;vertical-align:top;width:124px;white-space:nowrap;">%s</td><td align="right" style="padding:8.5px 0 8.5px 12px;%s%stext-align:right;color:%s;%svertical-align:top;%soverflow-wrap:anywhere;word-break:break-word;">%s</td></tr>`,
 			top, bot, r.Label, top, bot, fg, sizeStyle, monoStyle, r.Value,
-		))
+		)
 	}
 	_, _ = b.WriteString(`</table>`)
 	return b.String()
