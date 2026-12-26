@@ -491,34 +491,34 @@ const balanceLowEmailTemplate = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
-  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+<body style="margin:0;padding:0;background-color:#F5F7FA;color:#1F2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F7FA;">
     <tr>
       <td align="center" style="padding:28px 12px;">
-        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E5EAF0;border-radius:8px;overflow:hidden;box-shadow:0 4px 16px -6px rgba(15,23,42,0.06);">
           <tr>
-            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+            <td style="padding:14px 24px;border-bottom:1px solid #EEF2F6;">
               <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">%s</td>
-                  <td align="right" style="font-size:11.5px;font-weight:600;color:#B45309;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:#F59E0B;vertical-align:middle;margin-right:5px;"></span>余额提醒</td>
+                  <td align="left" style="vertical-align:middle;font-size:14px;font-weight:700;line-height:20px;letter-spacing:-0.01em;color:#111827;">%s</td>
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:500;line-height:20px;color:#D97706;white-space:nowrap;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:#F59E0B;vertical-align:1px;margin-right:6px;"></span>余额提醒</td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td align="left" style="padding:22px 24px 24px;text-align:left;font-size:13.5px;line-height:1.65;color:#3F3F46;">
-              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">账户余额偏低</h1>
-              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">%s，您的可用余额已低于预警阈值，请及时充值以免服务中断。 / Dear %s, your balance is running low.</p>
+            <td align="left" style="padding:22px 24px 24px;text-align:left;font-size:13px;line-height:1.65;color:#374151;">
+              <h1 style="margin:0;font-size:18px;font-weight:600;line-height:1.38;letter-spacing:-0.015em;color:#111827;">账户余额偏低</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.65;color:#555E6D;">%s，您的可用余额已低于预警阈值，请及时充值以免服务中断。 / Dear %s, your balance is running low.</p>
               <div style="margin-top:18px;">
                 <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">当前余额 / Balance</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#DC2626;font-size:14.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f</td>
+                    <td align="left" style="padding:9px 0;border-top:1px solid #E5EAF0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">当前余额 / Balance</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-top:1px solid #E5EAF0;border-bottom:1px solid #EEF2F6;color:#D93025;font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;">$%.2f</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #E4E4E7;color:#71717A;font-size:12.5px;white-space:nowrap;">预警阈值 / Threshold</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #E4E4E7;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f ($%.2f)</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #E5EAF0;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">预警阈值 / Threshold</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #E5EAF0;color:#111827;font-size:13px;font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums;">$%.2f ($%.2f)</td>
                   </tr>
                 </table>
                 %s
@@ -526,7 +526,7 @@ const balanceLowEmailTemplate = `<!DOCTYPE html>
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 %s 自动发送，请勿回复</td>
+            <td align="center" style="padding:12px 24px;background-color:#F9FBFD;border-top:1px solid #EEF2F6;text-align:center;font-size:12px;color:#94A0B0;">此邮件由 %s 自动发送，请勿回复</td>
           </tr>
         </table>
       </td>
@@ -543,61 +543,61 @@ const quotaAlertEmailTemplate = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
-  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+<body style="margin:0;padding:0;background-color:#F5F7FA;color:#1F2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F7FA;">
     <tr>
       <td align="center" style="padding:28px 12px;">
-        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E5EAF0;border-radius:8px;overflow:hidden;box-shadow:0 4px 16px -6px rgba(15,23,42,0.06);">
           <tr>
-            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+            <td style="padding:14px 24px;border-bottom:1px solid #EEF2F6;">
               <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">%s</td>
-                  <td align="right" style="font-size:11.5px;font-weight:600;color:#DC2626;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:#EF4444;vertical-align:middle;margin-right:5px;"></span>配额告警</td>
+                  <td align="left" style="vertical-align:middle;font-size:14px;font-weight:700;line-height:20px;letter-spacing:-0.01em;color:#111827;">%s</td>
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:500;line-height:20px;color:#D93025;white-space:nowrap;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:#EF4444;vertical-align:1px;margin-right:6px;"></span>配额告警</td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td align="left" style="padding:22px 24px 24px;text-align:left;font-size:13.5px;line-height:1.65;color:#3F3F46;">
-              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">上游账号触发额度阈值</h1>
-              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">账号剩余额度已低于预警阈值，请及时关注。 / Account quota alert.</p>
+            <td align="left" style="padding:22px 24px 24px;text-align:left;font-size:13px;line-height:1.65;color:#374151;">
+              <h1 style="margin:0;font-size:18px;font-weight:600;line-height:1.38;letter-spacing:-0.015em;color:#111827;">上游账号触发额度阈值</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.65;color:#555E6D;">账号剩余额度已低于预警阈值，请及时关注。 / Account quota alert.</p>
               <div style="margin-top:18px;">
                 <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">账号 ID / ID</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">#%d</td>
+                    <td align="left" style="padding:9px 0;border-top:1px solid #E5EAF0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">账号 ID / ID</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-top:1px solid #E5EAF0;border-bottom:1px solid #EEF2F6;color:#111827;font-size:13px;font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums;">#%d</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">账号 / Account</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">%s</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">账号 / Account</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #EEF2F6;color:#111827;font-size:13px;font-weight:500;line-height:1.5;">%s</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">平台 / Platform</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;">%s</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">平台 / Platform</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #EEF2F6;color:#111827;font-size:13px;font-weight:500;line-height:1.5;">%s</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">维度 / Dimension</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;">%s</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">维度 / Dimension</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #EEF2F6;color:#111827;font-size:13px;font-weight:500;line-height:1.5;">%s</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">已用 / 限额</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f / %s</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">已用 / 限额</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #EEF2F6;color:#111827;font-size:13px;font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums;">$%.2f / %s</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;color:#71717A;font-size:12.5px;white-space:nowrap;">剩余额度 / Remaining</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;color:#DC2626;font-size:14.5px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">$%.2f</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #EEF2F6;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">剩余额度 / Remaining</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #EEF2F6;color:#D93025;font-size:13px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;">$%.2f</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #E4E4E7;color:#71717A;font-size:12.5px;white-space:nowrap;">告警阈值 / Threshold</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #E4E4E7;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">%s</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #E5EAF0;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">告警阈值 / Threshold</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #E5EAF0;color:#111827;font-size:13px;font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums;">%s</td>
                   </tr>
                 </table>
               </div>
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 %s 自动发送，请勿回复</td>
+            <td align="center" style="padding:12px 24px;background-color:#F9FBFD;border-top:1px solid #EEF2F6;text-align:center;font-size:12px;color:#94A0B0;">此邮件由 %s 自动发送，请勿回复</td>
           </tr>
         </table>
       </td>

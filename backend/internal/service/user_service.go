@@ -1402,40 +1402,40 @@ const notifyVerifyEmailTemplate = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
-  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+<body style="margin:0;padding:0;background-color:#F5F7FA;color:#1F2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F7FA;">
     <tr>
       <td align="center" style="padding:28px 12px;">
-        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E5EAF0;border-radius:8px;overflow:hidden;box-shadow:0 4px 16px -6px rgba(15,23,42,0.06);">
           <tr>
-            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+            <td style="padding:14px 24px;border-bottom:1px solid #EEF2F6;">
               <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">%s</td>
-                  <td align="right" style="font-size:11.5px;font-weight:600;color:#71717A;">通知设置</td>
+                  <td align="left" style="vertical-align:middle;font-size:14px;font-weight:700;line-height:20px;letter-spacing:-0.01em;color:#111827;">%s</td>
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:500;line-height:20px;color:#64748B;white-space:nowrap;">通知设置</td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:28px 28px 26px;text-align:center;font-size:13.5px;line-height:1.65;color:#3F3F46;">
-              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">验证备用通知邮箱</h1>
-              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">请输入以下验证码以完成备用邮箱绑定</p>
+            <td align="center" style="padding:24px 24px 24px;text-align:center;font-size:13px;line-height:1.65;color:#374151;">
+              <h1 style="margin:0;font-size:18px;font-weight:600;line-height:1.38;letter-spacing:-0.015em;color:#111827;">验证备用通知邮箱</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.65;color:#555E6D;">请输入以下验证码以完成备用邮箱绑定</p>
               <div style="margin-top:18px;">
-                <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:6px;">
+                <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F9FF;border:1px solid #DCE8FA;border-radius:6px;">
                   <tr>
-                    <td align="center" style="padding:20px 16px 18px;text-align:center;">
-                      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:700;letter-spacing:0.26em;padding-left:0.26em;color:#09090B;line-height:1.2;">%s</div>
-                      <div style="margin-top:8px;font-size:12px;color:#71717A;line-height:1.4;">有效期 15 分钟 · 仅限单次使用</div>
+                    <td align="center" style="padding:18px 16px 16px;text-align:center;">
+                      <div style="font-size:30px;font-weight:700;letter-spacing:0.24em;padding-left:0.24em;font-variant-numeric:tabular-nums;color:#006EFF;line-height:1.25;">%s</div>
+                      <div style="margin-top:7px;font-size:12px;color:#64748B;line-height:1.45;">有效期 15 分钟 · 仅限单次使用</div>
                     </td>
                   </tr>
                 </table>
               </div>
-              <p style="margin:16px 0 0;font-size:12px;line-height:1.58;color:#71717A;">如非本人操作，请忽略此邮件。</p>
+              <p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#7B8594;">如非本人操作，请忽略此邮件。</p>
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 %s 自动发送，请勿回复</td>
+            <td align="center" style="padding:12px 24px;background-color:#F9FBFD;border-top:1px solid #EEF2F6;text-align:center;font-size:12px;color:#94A0B0;">此邮件由 %s 自动发送，请勿回复</td>
           </tr>
         </table>
       </td>

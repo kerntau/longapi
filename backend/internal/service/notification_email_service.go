@@ -923,7 +923,9 @@ func notificationEmailSampleVariables(locale string) map[string]string {
 			"quota_remaining":     "20.00",
 			"quota_threshold":     "20%",
 			"triggered_at":        "2026-05-20 12:00:00",
+			"model":               "claude-sonnet-4-5",
 			"group_name":          "默认分组",
+			"upstream_message":    "请求命中上游网络安全策略，已被拦截。",
 			"moderation_category": "violence",
 			"moderation_score":    "0.982",
 			"violation_count":     "2",
@@ -971,7 +973,9 @@ func notificationEmailSampleVariables(locale string) map[string]string {
 		"quota_remaining":     "20.00",
 		"quota_threshold":     "20%",
 		"triggered_at":        "2026-05-20 12:00:00",
+		"model":               "claude-sonnet-4-5",
 		"group_name":          "Default group",
+		"upstream_message":    "Request blocked by upstream cyber-security usage policy.",
 		"moderation_category": "violence",
 		"moderation_score":    "0.982",
 		"violation_count":     "2",
@@ -1579,16 +1583,18 @@ type notificationEmailKVRow struct {
 	Emphasis bool
 }
 
+const notificationEmailFontStack = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"
+
 func notificationEmailToneStyle(tone string) (textColor, dotColor string) {
 	switch tone {
 	case "good":
-		return "#059669", "#10B981"
+		return "#00A870", "#00A870"
 	case "warn":
-		return "#B45309", "#F59E0B"
+		return "#D97706", "#F59E0B"
 	case "danger":
-		return "#DC2626", "#EF4444"
+		return "#D93025", "#EF4444"
 	default:
-		return "#71717A", ""
+		return "#64748B", ""
 	}
 }
 
@@ -1603,9 +1609,9 @@ func notificationEmailShell(opts notificationEmailShellOpts) string {
 	}
 	if opts.Unsubscribe {
 		if isZh {
-			unsubPart = ` &nbsp;·&nbsp; <a href="{{unsubscribe_url}}" style="color:#71717A;text-decoration:underline;text-underline-offset:2px;">退订提醒</a>`
+			unsubPart = ` &nbsp;·&nbsp; <a href="{{unsubscribe_url}}" style="color:#64748B;text-decoration:underline;text-underline-offset:2px;">退订提醒</a>`
 		} else {
-			unsubPart = ` &nbsp;·&nbsp; <a href="{{unsubscribe_url}}" style="color:#71717A;text-decoration:underline;text-underline-offset:2px;">Unsubscribe</a>`
+			unsubPart = ` &nbsp;·&nbsp; <a href="{{unsubscribe_url}}" style="color:#64748B;text-decoration:underline;text-underline-offset:2px;">Unsubscribe</a>`
 		}
 	}
 
@@ -1615,7 +1621,7 @@ func notificationEmailShell(opts notificationEmailShellOpts) string {
 	}
 	bodyPad := "22px 24px 24px"
 	if align == "center" {
-		bodyPad = "28px 28px 26px"
+		bodyPad = "24px 24px 24px"
 	}
 	maxWidth := opts.MaxWidth
 	if maxWidth <= 0 {
@@ -1625,15 +1631,15 @@ func notificationEmailShell(opts notificationEmailShellOpts) string {
 	tagColor, dotColor := notificationEmailToneStyle(opts.TagTone)
 	dotHTML := ""
 	if dotColor != "" {
-		dotHTML = fmt.Sprintf(`<span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:%s;vertical-align:middle;margin-right:5px;"></span>`, dotColor)
+		dotHTML = fmt.Sprintf(`<span style="display:inline-block;width:5px;height:5px;border-radius:50%%;background-color:%s;vertical-align:1px;margin-right:6px;"></span>`, dotColor)
 	}
 	leadHTML := ""
 	if opts.Lead != "" {
-		leadHTML = fmt.Sprintf(`<p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">%s</p>`, opts.Lead)
+		leadHTML = fmt.Sprintf(`<p style="margin:7px 0 0;font-size:13px;line-height:1.65;color:#555E6D;">%s</p>`, opts.Lead)
 	}
 	footerNoteHTML := ""
 	if opts.FooterNote != "" {
-		footerNoteHTML = fmt.Sprintf(`<p style="margin:16px 0 0;font-size:12px;line-height:1.58;color:#71717A;">%s</p>`, opts.FooterNote)
+		footerNoteHTML = fmt.Sprintf(`<p style="margin:16px 0 0;font-size:12px;line-height:1.6;color:#7B8594;">%s</p>`, opts.FooterNote)
 	}
 
 	return fmt.Sprintf(`<!DOCTYPE html>
@@ -1642,45 +1648,45 @@ func notificationEmailShell(opts notificationEmailShellOpts) string {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    body { margin: 0; padding: 0; background-color: #FAFAFA; color: #18181B; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
-    a { color: #18181B; }
+    body { margin: 0; padding: 0; background-color: #F5F7FA; color: #1F2937; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #006EFF; }
     .report-detail { margin-top: 14px; }
     .report-detail:empty { display: none; }
     @media only screen and (max-width: 540px) {
-      .wrap { padding: 12px 8px !important; }
+      .wrap { padding: 14px 8px !important; }
       .hdr-px { padding-left: 18px !important; padding-right: 18px !important; }
-      .body-px { padding: 22px 18px !important; }
+      .body-px { padding: 20px 18px !important; }
       .otp-num { font-size: 26px !important; letter-spacing: 0.2em !important; padding-left: 0.2em !important; }
-      .stat-td { display: inline-block !important; width: 50%% !important; box-sizing: border-box !important; border-right: 0 !important; border-bottom: 1px solid #E4E4E7 !important; }
+      .stat-td { display: inline-block !important; width: 50%% !important; box-sizing: border-box !important; border-right: 0 !important; border-bottom: 1px solid #E8EDF3 !important; }
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
-  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+<body style="margin:0;padding:0;background-color:#F5F7FA;color:#1F2937;font-family:%s;">
+  <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F7FA;">
     <tr>
       <td align="center" class="wrap" style="padding:28px 12px;">
-        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:%dpx;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+        <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="max-width:%dpx;background-color:#FFFFFF;border:1px solid #E5EAF0;border-radius:8px;overflow:hidden;box-shadow:0 4px 16px -6px rgba(15,23,42,0.06);">
           <tr>
-            <td class="hdr-px" style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+            <td class="hdr-px" style="padding:14px 24px;border-bottom:1px solid #EEF2F6;">
               <table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="left" style="vertical-align:middle;font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">{{site_name}}</td>
-                  <td align="right" style="vertical-align:middle;font-size:11.5px;font-weight:600;color:%s;letter-spacing:0.015em;">%s%s</td>
+                  <td align="left" style="vertical-align:middle;font-size:14px;font-weight:700;line-height:20px;letter-spacing:-0.01em;color:#111827;">{{site_name}}</td>
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:500;line-height:20px;color:%s;white-space:nowrap;">%s%s</td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td align="%s" class="body-px" style="padding:%s;text-align:%s;font-size:13.5px;line-height:1.65;color:#3F3F46;">
+            <td align="%s" class="body-px" style="padding:%s;text-align:%s;font-size:13px;line-height:1.65;color:#374151;">
               %s
-              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">%s</h1>
+              <h1 style="margin:0;font-size:18px;font-weight:600;line-height:1.38;letter-spacing:-0.015em;color:#111827;">%s</h1>
               %s
               <div style="margin-top:18px;">%s</div>
               %s
             </td>
           </tr>
           <tr>
-            <td align="center" class="hdr-px" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;line-height:1.5;color:#A1A1AA;">
+            <td align="center" class="hdr-px" style="padding:12px 24px;background-color:#F9FBFD;border-top:1px solid #EEF2F6;text-align:center;font-size:12px;line-height:1.5;color:#94A0B0;">
               %s%s
             </td>
           </tr>
@@ -1689,15 +1695,15 @@ func notificationEmailShell(opts notificationEmailShellOpts) string {
     </tr>
   </table>
 </body>
-</html>`, lang, maxWidth, tagColor, dotHTML, opts.Tag, align, bodyPad, align, opts.IconHTML, opts.Title, leadHTML, opts.Body, footerNoteHTML, autoText, unsubPart)
+</html>`, lang, notificationEmailFontStack, maxWidth, tagColor, dotHTML, opts.Tag, align, bodyPad, align, opts.IconHTML, opts.Title, leadHTML, opts.Body, footerNoteHTML, autoText, unsubPart)
 }
 
 func notificationEmailOTPBox(codePlaceholder, expiryHint string) string {
-	return fmt.Sprintf(`<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:6px;">
+	return fmt.Sprintf(`<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F9FF;border:1px solid #DCE8FA;border-radius:6px;">
   <tr>
-    <td align="center" style="padding:20px 16px 18px;text-align:center;">
-      <div class="otp-num" style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:700;letter-spacing:0.26em;padding-left:0.26em;color:#09090B;line-height:1.2;">%s</div>
-      <div style="margin-top:8px;font-size:12px;color:#71717A;line-height:1.4;">%s</div>
+    <td align="center" style="padding:18px 16px 16px;text-align:center;">
+      <div class="otp-num" style="font-size:30px;font-weight:700;letter-spacing:0.24em;padding-left:0.24em;font-variant-numeric:tabular-nums;color:#006EFF;line-height:1.25;">%s</div>
+      <div style="margin-top:7px;font-size:12px;color:#64748B;line-height:1.45;">%s</div>
     </td>
   </tr>
 </table>`, codePlaceholder, expiryHint)
@@ -1706,8 +1712,8 @@ func notificationEmailOTPBox(codePlaceholder, expiryHint string) string {
 func notificationEmailButton(label, href string, marginTop int) string {
 	return fmt.Sprintf(`<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:%dpx auto 0;">
   <tr>
-    <td align="center" style="background-color:#09090B;border-radius:5px;">
-      <a href="%s" target="_blank" style="display:inline-block;padding:10px 24px;font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;letter-spacing:-0.01em;">%s</a>
+    <td align="center" style="background-color:#006EFF;border-radius:6px;">
+      <a href="%s" target="_blank" style="display:inline-block;padding:10px 26px;font-size:13px;font-weight:500;color:#FFFFFF;text-decoration:none;">%s</a>
     </td>
   </tr>
 </table>`, marginTop, href, label)
@@ -1731,32 +1737,32 @@ func buildNotificationEmailKVTable(rows []notificationEmailKVRow, fixedLayout bo
 	for i, r := range rows {
 		top := ""
 		if i == 0 {
-			top = "border-top:1px solid #E4E4E7;"
+			top = "border-top:1px solid #E5EAF0;"
 		}
-		bot := "border-bottom:1px solid #F4F4F5;"
+		bot := "border-bottom:1px solid #EEF2F6;"
 		if i == len(rows)-1 {
-			bot = "border-bottom:1px solid #E4E4E7;"
+			bot = "border-bottom:1px solid #E5EAF0;"
 		}
-		fg := "#09090B"
+		fg := "#111827"
 		switch r.Tone {
 		case "danger":
-			fg = "#DC2626"
+			fg = "#D93025"
 		case "good":
-			fg = "#059669"
+			fg = "#00A870"
 		case "warn":
-			fg = "#B45309"
+			fg = "#D97706"
 		}
-		sizeStyle := "font-size:13px;font-weight:600;"
+		weightStyle := "font-size:13px;font-weight:500;"
 		if r.Emphasis {
-			sizeStyle = "font-size:14.5px;font-weight:700;"
+			weightStyle = "font-size:13px;font-weight:600;"
 		}
-		monoStyle := ""
+		numStyle := ""
 		if r.Mono {
-			monoStyle = "font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;"
+			numStyle = "font-variant-numeric:tabular-nums;"
 		}
 		_, _ = fmt.Fprintf(&b,
-			`<tr><td align="left" style="padding:8.5px 0;%s%stext-align:left;color:#71717A;font-size:12.5px;font-weight:400;vertical-align:top;width:124px;white-space:nowrap;">%s</td><td align="right" style="padding:8.5px 0 8.5px 12px;%s%stext-align:right;color:%s;%svertical-align:top;%soverflow-wrap:anywhere;word-break:break-word;">%s</td></tr>`,
-			top, bot, r.Label, top, bot, fg, sizeStyle, monoStyle, r.Value,
+			`<tr><td align="left" style="padding:9px 0;%s%stext-align:left;color:#64748B;font-size:13px;font-weight:400;line-height:1.5;vertical-align:top;width:124px;white-space:nowrap;">%s</td><td align="right" style="padding:9px 0 9px 12px;%s%stext-align:right;color:%s;%sline-height:1.5;vertical-align:top;%soverflow-wrap:anywhere;word-break:break-word;">%s</td></tr>`,
+			top, bot, r.Label, top, bot, fg, weightStyle, numStyle, r.Value,
 		)
 	}
 	_, _ = b.WriteString(`</table>`)
@@ -1764,7 +1770,7 @@ func buildNotificationEmailKVTable(rows []notificationEmailKVRow, fixedLayout bo
 }
 
 func notificationEmailSlimAlert(text string) string {
-	return fmt.Sprintf(`<div style="margin-bottom:14px;padding:9px 12px;background-color:#FEF2F2;border-left:2.5px solid #DC2626;border-radius:0 4px 4px 0;text-align:left;font-size:12.5px;font-weight:600;color:#991B1B;line-height:1.5;">%s</div>`, text)
+	return fmt.Sprintf(`<div style="margin-bottom:14px;padding:9px 12px;background-color:#FFF5F5;border:1px solid #FAD2CF;border-radius:6px;text-align:left;font-size:12px;font-weight:500;color:#C5221F;line-height:1.55;">%s</div>`, text)
 }
 
 func notificationEmailMonoBox(label, text string, centered bool) string {
@@ -1772,19 +1778,19 @@ func notificationEmailMonoBox(label, text string, centered bool) string {
 	if centered {
 		align = "center"
 	}
-	return fmt.Sprintf(`<div style="margin-top:16px;padding:10px 12px;background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:5px;text-align:%s;">
-  <div style="font-size:11px;color:#A1A1AA;margin-bottom:4px;">%s</div>
-  <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#52525B;line-height:1.55;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap;text-align:%s;">%s</div>
+	return fmt.Sprintf(`<div style="margin-top:16px;padding:10px 14px;background-color:#F7F9FC;border:1px solid #E5EAF0;border-radius:6px;text-align:%s;">
+  <div style="font-size:12px;color:#8A94A6;margin-bottom:4px;">%s</div>
+  <div style="font-size:12px;color:#475569;line-height:1.6;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap;text-align:%s;">%s</div>
 </div>`, align, label, align, text)
 }
 
 func notificationEmailOpsStatCell(label, value, color string, last bool) string {
-	borderRight := "border-right:1px solid #E4E4E7;"
+	borderRight := "border-right:1px solid #E5EAF0;"
 	if last {
 		borderRight = ""
 	}
 	return fmt.Sprintf(
-		`<td align="center" class="stat-td" width="25%%" style="padding:12px 8px;text-align:center;%s"><div style="font-size:11px;color:#71717A;line-height:1.3;">%s</div><div style="margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:700;letter-spacing:-0.02em;color:%s;line-height:1.2;">%s</div></td>`,
+		`<td align="center" class="stat-td" width="25%%" style="padding:11px 8px;text-align:center;%s"><div style="font-size:12px;color:#64748B;line-height:1.3;">%s</div><div style="margin-top:4px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:%s;line-height:1.25;">%s</div></td>`,
 		borderRight, label, color, value,
 	)
 }
@@ -1793,11 +1799,11 @@ func notificationEmailOpsScheduledReportTemplate(locale string) string {
 	isZh := normalizeNotificationLocale(locale) == notificationEmailLocaleChinese
 	if isZh {
 		summary := `<div style="display: {{report_summary_display}};">` +
-			`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:5px;border-collapse:separate;overflow:hidden;"><tr>` +
-			notificationEmailOpsStatCell("总请求", "{{report_total_requests}}", "#09090B", false) +
-			notificationEmailOpsStatCell("成功", "{{report_success_count}}", "#059669", false) +
-			notificationEmailOpsStatCell("SLA 错误", "{{report_sla_error_count}}", "#DC2626", false) +
-			notificationEmailOpsStatCell("业务限流", "{{report_business_limited_count}}", "#09090B", true) +
+			`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;background-color:#F7F9FC;border:1px solid #E5EAF0;border-radius:6px;border-collapse:separate;overflow:hidden;"><tr>` +
+			notificationEmailOpsStatCell("总请求", "{{report_total_requests}}", "#111827", false) +
+			notificationEmailOpsStatCell("成功", "{{report_success_count}}", "#00A870", false) +
+			notificationEmailOpsStatCell("SLA 错误", "{{report_sla_error_count}}", "#D93025", false) +
+			notificationEmailOpsStatCell("业务限流", "{{report_business_limited_count}}", "#111827", true) +
 			`</tr></table>` +
 			notificationEmailKVTable([]notificationEmailKVRow{
 				{Label: "报表类型", Value: "{{report_type}}", Mono: true},
@@ -1824,11 +1830,11 @@ func notificationEmailOpsScheduledReportTemplate(locale string) string {
 	}
 
 	summary := `<div style="display: {{report_summary_display}};">` +
-		`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;background-color:#FAFAFA;border:1px solid #E4E4E7;border-radius:5px;border-collapse:separate;overflow:hidden;"><tr>` +
-		notificationEmailOpsStatCell("Requests", "{{report_total_requests}}", "#09090B", false) +
-		notificationEmailOpsStatCell("Success", "{{report_success_count}}", "#059669", false) +
-		notificationEmailOpsStatCell("SLA Errors", "{{report_sla_error_count}}", "#DC2626", false) +
-		notificationEmailOpsStatCell("Limited", "{{report_business_limited_count}}", "#09090B", true) +
+		`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;background-color:#F7F9FC;border:1px solid #E5EAF0;border-radius:6px;border-collapse:separate;overflow:hidden;"><tr>` +
+		notificationEmailOpsStatCell("Requests", "{{report_total_requests}}", "#111827", false) +
+		notificationEmailOpsStatCell("Success", "{{report_success_count}}", "#00A870", false) +
+		notificationEmailOpsStatCell("SLA Errors", "{{report_sla_error_count}}", "#D93025", false) +
+		notificationEmailOpsStatCell("Limited", "{{report_business_limited_count}}", "#111827", true) +
 		`</tr></table>` +
 		notificationEmailKVTable([]notificationEmailKVRow{
 			{Label: "Report Type", Value: "{{report_type}}", Mono: true},

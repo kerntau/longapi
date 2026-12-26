@@ -163,46 +163,46 @@ func (h *SettingHandler) SendTestEmail(c *gin.Context) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body style="margin:0;padding:0;background-color:#FAFAFA;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAFA;">
+<body style="margin:0;padding:0;background-color:#F5F7FA;color:#1F2937;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F5F7FA;">
     <tr>
       <td align="center" style="padding:28px 12px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E4E4E7;border-radius:6px;overflow:hidden;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:500px;background-color:#FFFFFF;border:1px solid #E5EAF0;border-radius:8px;overflow:hidden;box-shadow:0 4px 16px -6px rgba(15,23,42,0.06);">
           <tr>
-            <td style="padding:14px 24px;border-bottom:1px solid #F4F4F5;">
+            <td style="padding:14px 24px;border-bottom:1px solid #EEF2F6;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td align="left" style="font-size:13.5px;font-weight:700;letter-spacing:-0.015em;color:#09090B;">` + escapedSite + `</td>
-                  <td align="right" style="font-size:11.5px;font-weight:600;color:#059669;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background-color:#10B981;vertical-align:middle;margin-right:5px;"></span>测试通过</td>
+                  <td align="left" style="vertical-align:middle;font-size:14px;font-weight:700;line-height:20px;letter-spacing:-0.01em;color:#111827;">` + escapedSite + `</td>
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:500;line-height:20px;color:#00A870;white-space:nowrap;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background-color:#00A870;vertical-align:1px;margin-right:6px;"></span>测试通过</td>
                 </tr>
               </table>
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:28px 28px 26px;text-align:center;font-size:13.5px;line-height:1.65;color:#3F3F46;">
-              <div style="margin:0 auto 12px;width:32px;height:32px;line-height:32px;border-radius:50%;background-color:#ECFDF5;color:#059669;font-size:16px;font-weight:700;text-align:center;">&#10003;</div>
-              <h1 style="margin:0;font-size:18px;font-weight:650;line-height:1.35;letter-spacing:-0.02em;color:#09090B;">SMTP 配置测试成功</h1>
-              <p style="margin:7px 0 0;font-size:13px;line-height:1.62;color:#52525B;">您已成功收到这封测试邮件，当前 SMTP 发信通道工作正常</p>
+            <td align="center" style="padding:24px 24px 24px;text-align:center;font-size:13px;line-height:1.65;color:#374151;">
+              <div style="margin:0 auto 12px;width:32px;height:32px;line-height:32px;border-radius:50%;background-color:#ECFDF5;color:#00A870;font-size:16px;font-weight:700;text-align:center;">&#10003;</div>
+              <h1 style="margin:0;font-size:18px;font-weight:600;line-height:1.38;letter-spacing:-0.015em;color:#111827;">SMTP 配置测试成功</h1>
+              <p style="margin:7px 0 0;font-size:13px;line-height:1.65;color:#555E6D;">您已成功收到这封测试邮件，当前 SMTP 发信通道工作正常</p>
               <div style="margin-top:18px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;text-align:left;color:#71717A;font-size:12.5px;white-space:nowrap;">发信站点</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-top:1px solid #E4E4E7;border-bottom:1px solid #F4F4F5;text-align:right;color:#09090B;font-size:13px;font-weight:600;">` + escapedSite + `</td>
+                    <td align="left" style="padding:9px 0;border-top:1px solid #E5EAF0;border-bottom:1px solid #EEF2F6;text-align:left;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">发信站点</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-top:1px solid #E5EAF0;border-bottom:1px solid #EEF2F6;text-align:right;color:#111827;font-size:13px;font-weight:500;line-height:1.5;">` + escapedSite + `</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #F4F4F5;text-align:left;color:#71717A;font-size:12.5px;white-space:nowrap;">通道状态</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #F4F4F5;text-align:right;color:#059669;font-size:13px;font-weight:600;">正常</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #EEF2F6;text-align:left;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">通道状态</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #EEF2F6;text-align:right;color:#00A870;font-size:13px;font-weight:600;line-height:1.5;">正常</td>
                   </tr>
                   <tr>
-                    <td align="left" style="padding:8.5px 0;border-bottom:1px solid #E4E4E7;text-align:left;color:#71717A;font-size:12.5px;white-space:nowrap;">发送时间</td>
-                    <td align="right" style="padding:8.5px 0 8.5px 12px;border-bottom:1px solid #E4E4E7;text-align:right;color:#09090B;font-size:13px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">` + sentAt + `</td>
+                    <td align="left" style="padding:9px 0;border-bottom:1px solid #E5EAF0;text-align:left;color:#64748B;font-size:13px;line-height:1.5;white-space:nowrap;">发送时间</td>
+                    <td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid #E5EAF0;text-align:right;color:#111827;font-size:13px;font-weight:500;line-height:1.5;font-variant-numeric:tabular-nums;">` + sentAt + `</td>
                   </tr>
                 </table>
               </div>
             </td>
           </tr>
           <tr>
-            <td align="center" style="padding:12px 24px;background-color:#FAFAFA;border-top:1px solid #F4F4F5;text-align:center;font-size:11.5px;color:#A1A1AA;">此邮件由 ` + escapedSite + ` 自动发送，请勿回复</td>
+            <td align="center" style="padding:12px 24px;background-color:#F9FBFD;border-top:1px solid #EEF2F6;text-align:center;font-size:12px;color:#94A0B0;">此邮件由 ` + escapedSite + ` 自动发送，请勿回复</td>
           </tr>
         </table>
       </td>
